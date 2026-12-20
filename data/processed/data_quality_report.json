@@ -1,0 +1,28 @@
+{
+  "source": "Statistik der Bundesagentur für Arbeit, Arbeitslosigkeit im Zeitverlauf",
+  "source_url": "https://statistik.arbeitsagentur.de",
+  "source_file": "zr-alo-bl-dwolr-0-xlsx.xlsx",
+  "source_sheet": "1.1",
+  "first_month": "1991-01",
+  "last_month": "2026-11",
+  "observed_months": 431,
+  "regions": 19,
+  "federal_states": 16,
+  "rows": 8189,
+  "missing_values": {
+    "unemployed_count": 0,
+    "unemployment_rate_all_civilian_pct": 1284,
+    "unemployment_rate_dependent_civilian_pct": 0
+  },
+  "duplicate_region_month_keys": 0,
+  "excluded_empty_months": [
+    "2026-12"
+  ],
+  "notes": [
+    "Monthly registered unemployment, not seasonally adjusted.",
+    "Unemployment rates are percentages.",
+    "Missing values are preserved without imputation.",
+    "National and regional aggregates must not be added to state totals.",
+    "Historical methodological changes may affect comparability."
+  ]
+}

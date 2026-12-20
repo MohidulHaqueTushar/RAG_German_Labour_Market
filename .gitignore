@@ -1,0 +1,85 @@
+# ==========================================
+# Environment variables and sensitive data
+# ==========================================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.streamlit/secrets.toml
+
+# ==========================================
+# Python cache and compiled files
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+
+# ==========================================
+# Virtual and Conda environments
+# ==========================================
+.venv/
+venv/
+env/
+.conda/
+
+# ==========================================
+# Vector databases and local AI models
+# ==========================================
+data/chroma/
+data/vector_db/
+chroma_db/
+.ollama/
+.cache/
+
+# ==========================================
+# Raw datasets and research documents
+# ==========================================
+data/raw/*
+!data/raw/.gitkeep
+
+data/reports/*
+!data/reports/.gitkeep
+
+# ==========================================
+# Testing and code quality
+# ==========================================
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# ==========================================
+# Python build artifacts
+# ==========================================
+build/
+dist/
+*.egg-info/
+
+# ==========================================
+# Jupyter Notebook
+# ==========================================
+.ipynb_checkpoints/
+
+# ==========================================
+# IDE and editor settings
+# ==========================================
+.vscode/
+.idea/
+*.swp
+
+# ==========================================
+# Logs and temporary files
+# ==========================================
+*.log
+*.tmp
+*.bak
+
+# ==========================================
+# Operating system files
+# ==========================================
+.DS_Store
+Thumbs.db
+desktop.ini

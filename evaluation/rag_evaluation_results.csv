@@ -1,0 +1,41 @@
+﻿test_id,category,test_type,question,expected_values,expected_sources,actual_answer,retrieved_sources,retrieval_methods,expected_values_match,expected_sources_match,expected_methods_match,hybrid_citation_present,automated_checks_passed,status,response_time_seconds,manual_review_guidance,manual_review_result,error
+1,national_numeric,regression,What does the IAB forecast for unemployment in Germany in 2027?,"3,020,000 | 6.4% | +22,000",kb2026-17.pdf,"IAB, September 2026 report:
+
+- **2027 (forecast):** 3,020,000 unemployed persons on annual average; unemployment rate 6.4%; annual change +22,000 persons. [S1] Change in rate vs previous year: 0.0 percentage points. [S1]",kb2026-17.pdf,structured_table,True,True,True,,True,PASS,0.02,,,
+2,national_numeric,additional,What does the IAB forecast for unemployment in Germany in 2026?,"2,998,000 | 6.4% | +50,000",kb2026-17.pdf,"IAB, September 2026 report:
+
+- **2026 (forecast):** 2,998,000 unemployed persons on annual average; unemployment rate 6.4%; annual change +50,000 persons. [S1] Change in rate vs previous year: +0.1 percentage points. [S1]",kb2026-17.pdf,structured_table,True,True,True,,True,PASS,0.006,,,
+3,national_numeric,additional,What was the unemployment rate in Germany in 2022?,"2,418,000 | 5.3%",kb2026-17.pdf,"IAB, September 2026 report:
+
+- **2022 (historical):** 2,418,000 unemployed persons on annual average; unemployment rate 5.3%; annual change -195,000 persons. [S1] Change in rate vs previous year: -0.4 percentage points. [S1]",kb2026-17.pdf,structured_table,True,True,True,,True,PASS,0.006,,,
+4,national_numeric,additional,What was the unemployment rate in Germany in 2024?,"2,787,000 | 6.0%",kb2026-17.pdf,"IAB, September 2026 report:
+
+- **2024 (historical):** 2,787,000 unemployed persons on annual average; unemployment rate 6.0%; annual change +178,000 persons. [S1] Change in rate vs previous year: +0.3 percentage points. [S1]",kb2026-17.pdf,structured_table,True,True,True,,True,PASS,0.006,,,
+5,regional_numeric,regression,What does the IAB forecast for unemployment in Saxony in 2027?,"157,700 | +1.9% | 145,200 | 170,300",Regionale_Arbeitsmarktprognosen_2602.pdf,"IAB regional forecasts, September 2026:
+
+- **Sachsen, 2027 (forecast):** 157,700 unemployed persons on annual average; change in count vs 2026: +1.9%; forecast range 145,200–170,300 persons. [S1]",Regionale_Arbeitsmarktprognosen_2602.pdf,structured_table,True,True,True,,True,PASS,0.007,,,
+6,regional_numeric,additional,How many unemployed persons are expected in Hamburg in 2026?,"95,600",Regionale_Arbeitsmarktprognosen_2602.pdf,"IAB regional forecasts, September 2026:
+
+- **Hamburg, 2026 (forecast):** 95,600 unemployed persons on annual average. [S1]",Regionale_Arbeitsmarktprognosen_2602.pdf,structured_table,True,True,True,,True,PASS,0.005,,,
+7,regional_numeric,additional,What is the unemployment forecast for Bavaria in 2027?,"321,300 | -0.5% | 293,800 | 348,800",Regionale_Arbeitsmarktprognosen_2602.pdf,"IAB regional forecasts, September 2026:
+
+- **Bayern, 2027 (forecast):** 321,300 unemployed persons on annual average; change in count vs 2026: -0.5%; forecast range 293,800–348,800 persons. [S1]",Regionale_Arbeitsmarktprognosen_2602.pdf,structured_table,True,True,True,,True,PASS,0.004,,,
+8,regional_numeric,additional,What is the unemployment forecast for Mecklenburg-Vorpommern in 2027?,"62,200 | -3.9% | 55,600 | 68,800",Regionale_Arbeitsmarktprognosen_2602.pdf,"IAB regional forecasts, September 2026:
+
+- **Mecklenburg-Vorpommern, 2027 (forecast):** 62,200 unemployed persons on annual average; change in count vs 2026: -3.9%; forecast range 55,600–68,800 persons. [S1]",Regionale_Arbeitsmarktprognosen_2602.pdf,structured_table,True,True,True,,True,PASS,0.006,,,
+9,historical_explanation,regression,Why did unemployment increase in Germany in 2025?,,monatsbericht-d-0-202512-pdf.pdf,"Unemployment in Germany increased in 2025 due to a weaker economy, reflected in a stagnating workforce and slight increase in social security-protected employment, not enough to counterbalance rising unemployment and underemployment. This was exacerbated by weak labor demand, reaching a historical low for new hires.",monatsbericht-d-0-202512-pdf.pdf,hybrid,True,True,True,False,True,REVIEW,77.177,"Check economic weakness, weak labour demand, insufficient employment growth and job matching problems. Reference: BA December 2025, pages 8, 40 and 47.",,
+10,historical_explanation,additional,Why did unemployment increase in Germany in 2024?,,monatsbericht-d-0-202412-pdf.pdf,"Unemployment in Germany increased in 2024 due to weak economic conditions, particularly for foreign workers with lower formal qualifications. Employment growth was not sufficient to absorb the increased labor supply. Additionally, job seekers often did not match the job market's requirements.",monatsbericht-d-0-202412-pdf.pdf,hybrid,True,True,True,False,True,REVIEW,67.95,"Check economic stagnation, weak vacancy demand and insufficient employment growth. Reference: BA December 2024, page 8.",,
+11,compound,additional,"Why did unemployment increase in Germany in 2025, and what does the IAB forecast for unemployment in Bavaria in 2027?","321,300 | -0.5%",monatsbericht-d-0-202512-pdf.pdf | Regionale_Arbeitsmarktprognosen_2602.pdf,"**1. Why did unemployment increase in Germany in 2025?**
+
+Unemployment in Germany increased in 2025 due to a weaker economy, leading to a third consecutive year of rising unemployment and underemployment. Despite some growth in formal employment, it was insufficient to counterbalance the rise in joblessness and underemployment. The weak labor market demand for new hires reached a historical low, further contributing to the increase.
+
+**2. what does the IAB forecast for unemployment in Bavaria in 2027?**
+
+IAB regional forecasts, September 2026:
+
+- **Bayern, 2027 (forecast):** 321,300 unemployed persons on annual average; change in count vs 2026: -0.5%; forecast range 293,800–348,800 persons. [S5]",Regionale_Arbeitsmarktprognosen_2602.pdf | monatsbericht-d-0-202512-pdf.pdf,hybrid | structured_table,True,True,True,False,True,REVIEW,10.716,Check both sub-questions independently. Verify the historical explanation against BA December 2025 and the numerical forecast against the regional IAB table.,,
+12,out_of_domain,regression,What is the population of Japan?,,,I could not find sufficient evidence in the indexed labour market reports.,,,True,True,True,,True,PASS,0.461,,,
+13,out_of_domain,additional,How do I bake a chocolate cake?,,,I could not find sufficient evidence in the indexed labour market reports.,,,True,True,True,,True,PASS,0.493,,,
+14,german_numeric,additional,Wie hoch wird die Arbeitslosenquote in Deutschland 2027 sein?,"6,4 % | 3.020.000",kb2026-17.pdf,"IAB, Stand September 2026:
+
+- **2027 (Prognose):** 3.020.000 Arbeitslose im Jahresdurchschnitt; Arbeitslosenquote 6,4 %; Veränderung zum Vorjahr +22.000 Personen. [S1] Veränderung der Quote zum Vorjahr: 0,0 Prozentpunkte. [S1]",kb2026-17.pdf,structured_table,True,True,True,,True,PASS,0.006,,,

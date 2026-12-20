@@ -425,8 +425,9 @@ def show_rag_assistant():
     st.subheader("AI research assistant")
 
     st.caption(
-        "Ask questions about German labour market developments "
-        "and forecasts using indexed BA and IAB reports."
+        "Ask about German labour market developments and forecasts. "
+        "Supported numerical questions use verified forecast tables; "
+        "other questions use hybrid retrieval over BA and IAB reports."
     )
 
     question = st.text_area(
@@ -472,7 +473,17 @@ def show_rag_assistant():
         st.markdown("### Question")
         st.write(result["question"])
 
-        st.markdown("### Generated answer")
+        st.markdown("### Answer")
+        methods = {
+            source.get("retrieval_method", "hybrid")
+            for source in result["sources"]
+        }
+        if methods == {"structured_table"}:
+            st.caption("Answer method: direct structured table lookup (no LLM generation).")
+        elif methods == {"hybrid", "structured_table"}:
+            st.caption("Answer method: structured table lookup and hybrid document retrieval.")
+        elif methods:
+            st.caption("Answer method: hybrid document retrieval and local LLM generation.")
         st.write(result["answer"])
 
         if result["sources"]:
@@ -496,9 +507,13 @@ def show_rag_assistant():
                         f"Report period: {metadata['report_period']}"
                     )
 
-                    st.write(
-                        f"Cosine similarity: {source['similarity']:.4f}"
-                    )
+                    if source.get("retrieval_method") == "structured_table":
+                        st.write("Retrieval method: exact structured table lookup")
+                    elif source.get("similarity") is not None:
+                        st.write("Retrieval method: semantic + BM25 keyword search")
+                        st.write(
+                            f"Cosine similarity: {source['similarity']:.4f}"
+                        )
 
                     st.write(source["text"])
 
@@ -511,10 +526,16 @@ def show_rag_assistant():
 
             st.info("No sufficiently relevant sources accepted.")
 
-        st.warning(
-            "Generated answers may contain factual or numerical "
-            "errors. Verify important claims using the source reports."
-        )
+        if methods == {"structured_table"}:
+            st.info(
+                "Figures are read directly from the extracted IAB table. "
+                "Forecasts are not observed statistics."
+            )
+        elif methods:
+            st.warning(
+                "LLM-generated explanations may contain factual or numerical "
+                "errors. Verify important claims using the source reports."
+            )
 
 
 # ==================================================
@@ -535,9 +556,11 @@ def show_methodology():
 
     st.table(pd.DataFrame({
         "Component": [
-            "Structured data",
+            "Structured historical data",
+            "Structured forecast data",
             "Data processing",
             "Vector database",
+            "Document retrieval",
             "Embedding model",
             "Language model",
             "Visualization",
@@ -545,10 +568,12 @@ def show_methodology():
         ],
         "Technology": [
             "MySQL",
+            "Validated IAB forecast CSV tables",
             "Python and Pandas",
             "ChromaDB",
+            "Cosine similarity + BM25 rank fusion",
             "Qwen3 Embedding 0.6B",
-            "Qwen2.5 3B",
+            "Qwen2.5 3B (local Ollama)",
             "Plotly",
             "Streamlit",
         ],
@@ -561,11 +586,14 @@ def show_methodology():
     - National and regional aggregates are not added to state totals.
     - Historical methodological changes may affect comparability.
     - Forecasts are not treated as observed statistics.
-    - PDF table extraction may lose formatting.
-    - The local language model may produce inaccurate answers.
+    - Supported numerical questions are answered by exact lookups in validated IAB tables.
+    - Table extraction and numerical routing are specific to the available annual forecast tables.
+    - Regional forecast tables provide unemployment counts, not unemployment rates.
+    - Other questions use semantic and BM25 keyword retrieval with year-aware ranking.
+    - PDF extraction may lose formatting; the local language model may produce inaccurate explanations.
     - Cosine similarity measures retrieval relevance, not factual accuracy.
-    - The 0.55 retrieval threshold is experimental.
-    - RAG answers are retrieved from PDF reports, not from live SQL queries.
+    - The 0.55 retrieval threshold is experimental and requires evaluation.
+    - RAG answers use PDF reports and extracted forecast tables, not live SQL queries.
     """)
 
 

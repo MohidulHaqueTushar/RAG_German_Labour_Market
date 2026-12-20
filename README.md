@@ -9,7 +9,13 @@ This portfolio project combines historical German unemployment statistics with o
 The application offers two complementary ways to explore the German labour market:
 
 - **Labour Market Analytics:** explore monthly unemployment statistics, compare federal states, analyze year-over-year changes, and download filtered data.
+
+![Labour Market Analytics](screenshots/dashboard.PNG)
+
+
 - **AI Research Assistant:** ask questions in English or German about the indexed reports. Supported annual numerical questions use direct lookups in validated IAB forecast tables; explanatory questions use hybrid document retrieval followed by local LLM generation.
+
+![AI Research Assistant](screenshots/rag_assistant.PNG)
 
 ## Data and scope
 
@@ -30,26 +36,31 @@ The historical dataset is a snapshot of the Bundesagentur für Arbeit's monthly 
 
 The dataset contains registered unemployment counts and two measures of unemployment rates. Monthly counts are not seasonally adjusted. National and regional aggregates are never added to federal-state totals, and forecasts are kept separate from historical observations.
 
+
 ## Architecture
 
 ```mermaid
-flowchart LR
+flowchart TD
     A[Official BA Excel dataset] --> B[Cleaning and validation]
     B --> C[Processed CSV]
     C --> D[(MySQL)]
     D --> E[Streamlit and Plotly dashboard]
+
     F[BA and IAB PDF reports] --> G[Text extraction and chunking]
     G --> H[Qwen3 embeddings]
     H --> I[(ChromaDB)]
     I --> J[Hybrid retrieval]
     J --> K[Local Qwen2.5 LLM]
+
     F --> L[Validated table extraction]
     L --> M[Forecast CSVs]
     M --> N[Structured numerical lookup]
+
     K --> O[Research assistant]
     N --> O
     O --> E
 ```
+
 
 ### Retrieval approach
 
@@ -263,18 +274,16 @@ The data originates from the **Statistik der Bundesagentur für Arbeit (BA)** an
 
 Official statistics, source reports and model weights belong to their respective publishers or rights holders and remain subject to their own terms. Obtain source documents from the publishers and verify the applicable reuse conditions before redistributing source or derived datasets. The application code is separate from the third-party source material.
 
-## Application Preview
+## Data Attribution
 
-### Labour Market Analytics
+- Historical statistics: Statistik der Bundesagentur für Arbeit
+  (https://statistik.arbeitsagentur.de/).
+- National forecast table: IAB-Kurzbericht 17/2026,
+  DOI: 10.48720/IAB.KB.2617.
+- Regional forecast table: Regionale Arbeitsmarktprognosen
+  September 2026, DOI: 10.48720/IAB.RA.262.
 
-![Labour Market Analytics](screenshots/dashboard.PNG)
-
-### AI Research Assistant
-
-![AI Research Assistant](screenshots/rag_assistant.PNG)
-
-## License
-
-The project source code is licensed under the [MIT License](LICENSE).
-Third-party datasets, reports and model weights remain subject to
-their respective publishers' terms.
+The extracted IAB forecast tables are provided under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+The original tables were transformed into structured CSV files.
+The MIT license applies to the project's source code.

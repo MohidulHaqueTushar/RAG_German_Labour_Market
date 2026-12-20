@@ -262,3 +262,19 @@ The data originates from the **Statistik der Bundesagentur für Arbeit (BA)** an
 ## Data and third-party material
 
 Official statistics, source reports and model weights belong to their respective publishers or rights holders and remain subject to their own terms. Obtain source documents from the publishers and verify the applicable reuse conditions before redistributing source or derived datasets. The application code is separate from the third-party source material.
+
+## Application Preview
+
+### Labour Market Analytics
+
+![Labour Market Analytics](screenshots/dashboard.PNG)
+
+### AI Research Assistant
+
+![AI Research Assistant](screenshots/rag_assistant.PNG)
+
+## License
+
+The project source code is licensed under the [MIT License](LICENSE).
+Third-party datasets, reports and model weights remain subject to
+their respective publishers' terms.
